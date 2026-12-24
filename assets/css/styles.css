@@ -500,3 +500,59 @@ html {
 *::after {
   box-sizing: inherit;
 }
+
+body {
+    padding: 20px 40px;
+    font-family: "Playfair", sans-serif;
+}
+
+/* header styles start */
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header__caption {
+    position: relative;
+    z-index: 1;
+}
+
+.header__caption-name {
+    position: absolute;
+    z-index: 5;
+    bottom: 10px;
+    right: 0;
+    left: 0;
+    place-self: center;
+    color: white;
+    font: 900 3rem "Playfair";
+    letter-spacing: 6px;
+}
+
+.header__about {
+    padding: 15px;
+    box-shadow: 5px 5px 4px rgb(0 0 0 / 0.2);
+    border: 1px solid black;
+}
+
+.header__about-name {
+    font: 500 2rem "Playfair";
+    margin-bottom: 16px;
+}
+
+.header__about-desc {
+    margin-bottom: 20px;
+    font: 300 1.2rem "Playfair";
+    line-height: 0.3rem
+}
+
+.header__about-links {
+    list-style: none;
+    display: flex;
+    justify-content: end;
+    align-items: center;
+}
+
+/* header styles ends */
