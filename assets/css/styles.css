@@ -501,6 +501,12 @@ html {
   box-sizing: inherit;
 }
 
+:root {
+  --bg-accent: #0891b2;
+  --bg-page: #ffffff;
+  --desc-text-color: #555555;
+}
+
 body {
     padding: 20px 40px;
     font-family: "Playfair", sans-serif;
@@ -511,7 +517,22 @@ body {
 .header {
     display: flex;
     align-items: center;
-    gap: 10px;
+    position: relative;
+    z-index: 3;
+}
+
+.header::after {
+  content: "";
+  z-index: -1;
+  position: absolute;
+  inset: -20px -40px 0;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 60%,
+    0 100%
+  );
+  background-color: var(--bg-accent);
 }
 
 .header__caption {
@@ -534,18 +555,19 @@ body {
 .header__about {
     padding: 15px;
     box-shadow: 5px 5px 4px rgb(0 0 0 / 0.2);
-    border: 1px solid black;
+    background-color: var(--bg-page);
 }
 
 .header__about-name {
-    font: 500 2rem "Playfair";
+    font: 2rem "Playfair";
     margin-bottom: 16px;
 }
 
 .header__about-desc {
     margin-bottom: 20px;
-    font: 300 1.2rem "Playfair";
-    line-height: 0.3rem
+    font: 1.2rem "Playfair";
+    line-height: 2rem;
+    color: var(--desc-text-color);
 }
 
 .header__about-links {
