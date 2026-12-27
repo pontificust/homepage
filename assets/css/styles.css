@@ -505,76 +505,146 @@ html {
   --bg-accent: #0891b2;
   --bg-page: #ffffff;
   --desc-text-color: #555555;
+  --padding-main-top: 20px;
+  --padding-main-sides: 40px;
+  --body-gap: 40px;
+  --title-font: 2rem "Playfair";
 }
 
 body {
-    padding: 20px 40px;
-    font-family: "Playfair", sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--body-gap);
+  padding: var(--padding-main-top) var(--padding-main-sides);
+  font-family: "Playfair", sans-serif;
+  max-width: 1440px;
 }
 
 /* header styles start */
 
 .header {
-    display: flex;
-    align-items: center;
-    position: relative;
-    z-index: 3;
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 3;
+  padding-bottom: var(--padding-main-top);
 }
 
 .header::after {
   content: "";
   z-index: -1;
   position: absolute;
-  inset: -20px -40px 0;
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% 60%,
-    0 100%
-  );
+  inset: calc(-1 * var(--padding-main-top)) calc(-1 * var(--padding-main-sides))
+    0;
+  clip-path: polygon(0 0, 100% 0, 100% 60%, 0 100%);
   background-color: var(--bg-accent);
 }
 
 .header__caption {
-    position: relative;
-    z-index: 1;
+  position: relative;
+  z-index: 1;
 }
 
 .header__caption-name {
-    position: absolute;
-    z-index: 5;
-    bottom: 10px;
-    right: 0;
-    left: 0;
-    place-self: center;
-    color: white;
-    font: 900 3rem "Playfair";
-    letter-spacing: 6px;
+  position: absolute;
+  z-index: 5;
+  bottom: 10px;
+  right: 0;
+  left: 0;
+  place-self: center;
+  color: white;
+  font: 900 3rem "Playfair";
+  letter-spacing: 6px;
 }
 
 .header__about {
-    padding: 15px;
-    box-shadow: 5px 5px 4px rgb(0 0 0 / 0.2);
-    background-color: var(--bg-page);
+  padding: 15px;
+  box-shadow: 5px 5px 4px rgb(0 0 0 / 0.2);
+  background-color: var(--bg-page);
 }
 
 .header__about-name {
-    font: 2rem "Playfair";
-    margin-bottom: 16px;
+  font: 2rem "Playfair";
+  margin-bottom: 16px;
 }
 
 .header__about-desc {
-    margin-bottom: 20px;
-    font: 1.2rem "Playfair";
-    line-height: 2rem;
-    color: var(--desc-text-color);
+  margin-bottom: 20px;
+  font: 1.2rem "Playfair";
+  line-height: 2rem;
+  color: var(--desc-text-color);
 }
 
 .header__about-links {
-    list-style: none;
-    display: flex;
-    justify-content: end;
-    align-items: center;
+  list-style: none;
+  display: flex;
+  justify-content: end;
+  align-items: center;
 }
 
-/* header styles ends */
+/* header styles end */
+
+/* main styles start */
+
+.main {
+  width: 100%;
+}
+
+.main__title {
+  font: var(--title-font);
+  margin-bottom: 10px;
+}
+
+.main__projects {
+  display: grid;
+  grid-template: repeat(2, 1fr) / repeat(auto-fit, minmax(200px, 1fr));
+  gap: calc(var(--body-gap) / 1.5) calc(var(--body-gap) / 2);
+  list-style: none;
+}
+
+.main__project {
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 10px rgb(0 0 0 / 0.2);
+}
+
+.main__project-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 16px 30px 8px;
+}
+
+.main__project-sources {
+  display: flex;
+  justify-content: space-between;
+}
+
+.main__project-links {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  gap: 5px
+}
+
+.main__project-name {
+  font-size: 1.2rem;
+}
+
+.main__project-desc {
+  font-size: 0.8rem;
+  color: var(--desc-text-color);
+  max-width: 180px;
+}
+
+.main__project-img__wrapper {
+  width: 100%;
+}
+
+.main__project-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* main styles end */
