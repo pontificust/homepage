@@ -508,28 +508,43 @@ html {
   --padding-main-top: 20px;
   --padding-main-sides: 40px;
   --body-gap: 40px;
-  --title-font: 2rem "Playfair";
+  --title-font: 2.8rem "Playfair";
+  --container-width: 1000px;
 }
 
 body {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  align-items: center;
   gap: var(--body-gap);
   padding: var(--padding-main-top) var(--padding-main-sides) 0;
   font-family: "Playfair", sans-serif;
-  max-width: 1440px;
+}
+
+.header__content-wrapper,
+.footer__content-wrapper,
+.main__content-wrapper {
+  max-width: var(--container-width);
+  margin: 0 auto;
+}
+
+.header__content-wrapper,
+.footer__content-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.footer__content-wrapper {
+  justify-content: space-between;
 }
 
 /* header styles start */
 
 .header {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   position: relative;
   z-index: 3;
   padding-bottom: var(--padding-main-top);
+  width: 100%;
 }
 
 .header::after {
@@ -560,20 +575,19 @@ body {
 }
 
 .header__about {
-  max-width: 450px;
   padding: 15px;
   box-shadow: 5px 5px 4px rgb(0 0 0 / 0.2);
   background-color: var(--bg-page);
 }
 
 .header__about-name {
-  font: 2rem "Playfair";
+  font: var(--title-font);
   margin-bottom: 16px;
 }
 
 .header__about-desc {
   margin-bottom: 20px;
-  font: 1.2rem "Playfair";
+  font: 1.4rem "Playfair";
   line-height: 2rem;
   color: var(--desc-text-color);
 }
@@ -600,7 +614,7 @@ body {
 
 .main__projects {
   display: grid;
-  grid-template: repeat(2, 1fr) / repeat(auto-fit, minmax(340px, 1fr));
+  grid-template: repeat(2, 1fr) / repeat(auto-fill, minmax(300px, 1fr));
   gap: calc(var(--body-gap) / 1.5) calc(var(--body-gap) / 2);
   list-style: none;
 }
@@ -636,13 +650,12 @@ body {
 }
 
 .main__project-name {
-  font-size: 1.4rem;
+  font-size: 1.6rem;
 }
 
 .main__project-desc {
-  font-size: 1rem;
+  font-size: 1.3rem;
   color: var(--desc-text-color);
-  max-width: 180px;
 }
 
 .main__project-img__wrapper {
@@ -659,13 +672,12 @@ body {
 /* footer styles start */
 
 .footer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   color: var(--bg-page);
   position: relative;
   z-index: 1;
-  padding: var(--padding-main-top) 0;
+  padding: var(--padding-main-sides) 0;
+  width: 100%;
+  font-size: 1.4rem;
 }
 
 .footer::after {
@@ -678,25 +690,25 @@ body {
 
 .footer__info-title {
   font: var(--title-font);
-  margin-bottom: 10px;
+  margin-bottom: var(--padding-main-top);
 }
 
 .footer__info-desc {
   max-width: 250px;
-  margin-bottom: 10px;
+  margin-bottom: var(--padding-main-top);
 }
 
 .footer__info-addr {
-  margin-bottom: 10px;
+  margin-bottom: var(--padding-main-top);
   max-width: 200px;
 }
 
 .footer__info-tel {
-  margin-bottom: 5px;
+  margin-bottom: calc(var(--padding-main-top) / 2);
 }
 
 .footer__info-mail {
-  margin-bottom: 10px;
+  margin-bottom: var(--padding-main-top);
 }
 
 .footer__info-mail img,
@@ -708,14 +720,13 @@ body {
   display: flex;
   flex-direction: column;
   font-family: "Roboto", sans-serif;
-
 }
 
 .footer__info a {
   color: inherit;
   text-decoration: none;
   display: flex;
-  gap: 5px;
+  gap: calc(var(--padding-main-top) / 2);
   align-items: center;
 }
 
@@ -724,10 +735,6 @@ body {
   align-items: center;
   list-style: none;
   gap: 8px;
-}
-
-.footer__img {
-  width: 350px;
 }
 
 /* footer styles end */
